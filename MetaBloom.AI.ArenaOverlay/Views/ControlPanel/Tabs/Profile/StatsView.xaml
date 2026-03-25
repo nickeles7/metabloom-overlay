@@ -1,0 +1,16 @@
+<UserControl x:Class="MetaBloom.AI.ArenaOverlay.Views.ControlPanel.Tabs.Profile.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary Source="/Resources/ControlPanelTheme.xaml"/>
+    </UserControl.Resources>
+    
+    <Grid Background="{StaticResource Background0}">
+        <TextBlock Text="Stats" 
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="{StaticResource TextPrimary}"
+                   FontSize="24"
+                   FontWeight="Light"/>
+    </Grid>
+</UserControl>

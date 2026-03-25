@@ -1,0 +1,157 @@
+<!-- Views/ScoreOverlay.xaml -->
+<Window x:Class="MetaBloom.AI.ArenaOverlay.Views.ScoreOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Height="100"
+        ResizeMode="NoResize"
+        IsHitTestVisible="False"
+        SizeChanged="OnWindowSizeChanged">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/FontResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            
+            <!-- Score text style - larger and centered -->
+            <Style x:Key="ScoreTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ScoreValueStyle}">
+                <Setter Property="FontSize" Value="24"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{Binding ScoreColor}"/> <!-- Dynamic color based on score -->
+            </Style>
+            
+            <!-- Tooltip style for win rate -->
+            <Style x:Key="WinRateTooltipStyle" TargetType="ToolTip">
+                <Setter Property="Background" Value="#E6121212"/>
+                <Setter Property="BorderBrush" Value="#33FFD700"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+            </Style>
+            
+            <!-- Label style (S: and W:) with Helvetica Neue -->
+            <Style x:Key="LabelTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ScoreLabelStyle}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/> <!-- White for labels -->
+            </Style>
+            
+            <!-- Win rate value style with Helvetica Neue -->
+            <Style x:Key="WinRateTextStyle" TargetType="TextBlock" BasedOn="{StaticResource WinRateValueStyle}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/> <!-- White for win rates -->
+            </Style>
+            
+            <!-- Separator style -->
+            <Style x:Key="SeparatorTextStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Setter Property="Margin" Value="4,0,4,0"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <!-- Main container - Canvas allows absolute positioning -->
+    <Canvas x:Name="MainCanvas" Background="Transparent">
+        
+        <!-- Left Score Pod - positioned at 22.5% from left -->
+        <Border x:Name="LeftScorePod"
+                Canvas.Top="5"
+                Background="#E6121212"
+                BorderBrush="#33FFD700"
+                BorderThickness="1"
+                CornerRadius="5"
+                Width="75"
+                Height="75"
+                Visibility="{Binding LeftScore.IsVisible, Converter={StaticResource BoolToVis}}">
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.5" ShadowDepth="2" BlurRadius="8" Color="Black"/>
+            </Border.Effect>
+            
+            <Grid>
+                <!-- Container image (combines background and border) -->
+                <Image x:Name="LeftContainerImage" 
+                       Source="{Binding LeftScore.BackgroundImage}"
+                       Stretch="UniformToFill"
+                       Visibility="{Binding LeftScore.ShowAssets, Converter={StaticResource BoolToVis}}"/>
+                
+                <!-- Score content - just the number, centered -->
+                <TextBlock Text="{Binding ScoreDisplay}" 
+                           Style="{StaticResource ScoreTextStyle}"
+                           DataContext="{Binding LeftScore}"
+                           VerticalAlignment="Center" 
+                           HorizontalAlignment="Center"/>
+            </Grid>
+        </Border>
+        
+        <!-- Center Score Pod - positioned at 36% from left -->
+        <Border x:Name="CenterScorePod"
+                Canvas.Top="5"
+                Background="#E6121212"
+                BorderBrush="#33FFD700"
+                BorderThickness="1"
+                CornerRadius="5"
+                Width="75"
+                Height="75"
+                Visibility="{Binding CenterScore.IsVisible, Converter={StaticResource BoolToVis}}">
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.5" ShadowDepth="2" BlurRadius="8" Color="Black"/>
+            </Border.Effect>
+            
+            <Grid>
+                <!-- Container image (combines background and border) -->
+                <Image x:Name="CenterContainerImage" 
+                       Source="{Binding CenterScore.BackgroundImage}"
+                       Stretch="UniformToFill"
+                       Visibility="{Binding CenterScore.ShowAssets, Converter={StaticResource BoolToVis}}"/>
+                
+                <!-- Score content - just the number, centered -->
+                <TextBlock Text="{Binding ScoreDisplay}" 
+                           Style="{StaticResource ScoreTextStyle}"
+                           DataContext="{Binding CenterScore}"
+                           VerticalAlignment="Center" 
+                           HorizontalAlignment="Center"/>
+            </Grid>
+        </Border>
+        
+        <!-- Right Score Pod - positioned at 49.5% from left -->
+        <Border x:Name="RightScorePod"
+                Canvas.Top="5"
+                Background="#E6121212"
+                BorderBrush="#33FFD700"
+                BorderThickness="1"
+                CornerRadius="5"
+                Width="75"
+                Height="75"
+                Visibility="{Binding RightScore.IsVisible, Converter={StaticResource BoolToVis}}">
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.5" ShadowDepth="2" BlurRadius="8" Color="Black"/>
+            </Border.Effect>
+            
+            <Grid>
+                <!-- Container image (combines background and border) -->
+                <Image x:Name="RightContainerImage" 
+                       Source="{Binding RightScore.BackgroundImage}"
+                       Stretch="UniformToFill"
+                       Visibility="{Binding RightScore.ShowAssets, Converter={StaticResource BoolToVis}}"/>
+                
+                <!-- Score content - just the number, centered -->
+                <TextBlock Text="{Binding ScoreDisplay}" 
+                           Style="{StaticResource ScoreTextStyle}"
+                           DataContext="{Binding RightScore}"
+                           VerticalAlignment="Center" 
+                           HorizontalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Canvas>
+</Window>

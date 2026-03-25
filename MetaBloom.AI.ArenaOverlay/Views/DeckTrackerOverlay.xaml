@@ -1,0 +1,183 @@
+<!-- Views/DeckTrackerOverlay.xaml -->
+<Window x:Class="MetaBloom.AI.ArenaOverlay.Views.DeckTrackerOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Width="250" Height="650"
+        ResizeMode="NoResize">
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        
+        <!-- Highlight brushes for different categories -->
+        <SolidColorBrush x:Key="NormalBrush" Color="#00000000"/>
+        <SolidColorBrush x:Key="HighlightBrush" Color="#44FFD700"/>
+        
+        <!-- Glow effect for highlighted cards -->
+        <DropShadowEffect x:Key="CardGlow" 
+                          BlurRadius="20" 
+                          ShadowDepth="0" 
+                          Color="#FFD700" 
+                          Opacity="1.0"/>
+    </Window.Resources>
+    
+    <!-- Transparent container for floating cards effect -->
+    <Grid Background="Transparent" ClipToBounds="False">
+        <!-- Invisible drag handle at the top -->
+        <Rectangle Height="40" 
+                   VerticalAlignment="Top" 
+                   Fill="Transparent" 
+                   Panel.ZIndex="1" />
+        
+        <!-- Card List without container -->
+        <ScrollViewer 
+                          VerticalScrollBarVisibility="Auto" 
+                          Padding="3"
+                          ClipToBounds="False">
+                <ItemsControl x:Name="CardListControl" 
+                              ItemsSource="{Binding DeckCards}"
+                              ClipToBounds="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <!-- Outer invisible container that accommodates the taller gem -->
+                            <Grid Margin="0,0.5" Height="32" Background="Transparent">
+                                <!-- Inner visible card container - shorter and starts from middle of gem -->
+                                <Border x:Name="CardBorder"
+                                        Background="#FF1a2f3d"
+                                        CornerRadius="0,4,4,0"
+                                        Height="22"
+                                        VerticalAlignment="Top"
+                                        Margin="16,3.5,0,0"
+                                        ClipToBounds="True"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1"/>
+                                    </Border.RenderTransform>
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#FF1a2f3d"/>
+                                            <Setter Property="Effect" Value="{x:Null}"/>
+                                            <Style.Triggers>
+                                                <!-- Apply highlight when IsHighlighted is true -->
+                                                <DataTrigger Binding="{Binding IsHighlighted}" Value="True">
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ColorAnimation Storyboard.TargetProperty="Background.(SolidColorBrush.Color)"
+                                                                                To="#FF3a6f8d"
+                                                                                Duration="0:0:0.15"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                                                                To="1.05"
+                                                                                Duration="0:0:0.15"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                                                                To="1.05"
+                                                                                Duration="0:0:0.15"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ColorAnimation Storyboard.TargetProperty="Background.(SolidColorBrush.Color)"
+                                                                                To="#FF1a2f3d"
+                                                                                Duration="0:0:0.3"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                                                                To="1.0"
+                                                                                Duration="0:0:0.3"/>
+                                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                                                                To="1.0"
+                                                                                Duration="0:0:0.3"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.ExitActions>
+                                                    <Setter Property="Effect" Value="{StaticResource CardGlow}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    
+                                    <!-- Card artwork layer with gradient fade -->
+                                    <Grid>
+                                        <!-- Card image background - starts appearing after 30% of card width -->
+                                        <Image Source="{Binding CardImage}" 
+                                               Stretch="UniformToFill"
+                                               HorizontalAlignment="Stretch"
+                                               Opacity="0.9">
+                                            <Image.OpacityMask>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="Transparent" Offset="0"/>
+                                                    <GradientStop Color="Transparent" Offset="0.25"/>
+                                                    <GradientStop Color="#40FFFFFF" Offset="0.35"/>
+                                                    <GradientStop Color="#80FFFFFF" Offset="0.45"/>
+                                                    <GradientStop Color="#FFFFFFFF" Offset="0.7"/>
+                                                </LinearGradientBrush>
+                                            </Image.OpacityMask>
+                                        </Image>
+                                    </Grid>
+                                </Border>
+                                
+                                <!-- Content layer - positioned over the entire 32px container -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- Mana gem - 32px for optimal quality -->
+                                    <Image Grid.Column="0"
+                                           Source="pack://siteoforigin:,,,/Assets/Images/Icons/mana-gem-transparent.png"
+                                           Width="32" Height="32"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Stretch="Uniform"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    
+                                    <!-- Mana cost number on the gem -->
+                                    <Viewbox Grid.Column="0" 
+                                             Width="14" Height="14"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ManaCost}" 
+                                                   Foreground="White" 
+                                                   FontWeight="Bold">
+                                            <TextBlock.Effect>
+                                                <DropShadowEffect Color="Black" 
+                                                                  BlurRadius="3" 
+                                                                  ShadowDepth="0" 
+                                                                  Opacity="1"/>
+                                            </TextBlock.Effect>
+                                        </TextBlock>
+                                    </Viewbox>
+                                    
+                                    <!-- Card Name aligned with the 28px card -->
+                                    <TextBlock Grid.Column="1" 
+                                               Text="{Binding CardName}" 
+                                               Foreground="{Binding RarityColor}" 
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"
+                                               Margin="2,-3,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    
+                                    <!-- Quantity -->
+                                    <TextBlock Grid.Column="2" 
+                                               Text="{Binding QuantityDisplay}" 
+                                               Foreground="#FFD700" 
+                                               FontSize="10" 
+                                               FontWeight="Bold"
+                                               Margin="4,0,4,0"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center"
+                                               Visibility="{Binding ShowQuantity, Converter={StaticResource BoolToVis}}"/>
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

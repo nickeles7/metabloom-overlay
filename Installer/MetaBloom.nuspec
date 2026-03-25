@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>MetaBloom</id>
+    <version>2.0.0</version>
+    <title>MetaBloom</title>
+    <authors>MetaBloom</authors>
+    <owners>MetaBloom</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>MetaBloom</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.5" />
+    </dependencies>
+  </metadata>
+  <files>
+    <!-- Include everything from the Release folder -->
+    <file src="..\MetaBloom.AI.ArenaOverlay\bin\Release\**\*.*" target="lib\net45\" />
+  </files>
+</package>

@@ -1,0 +1,274 @@
+<Window x:Class="MetaBloom.AI.ArenaOverlay.Views.InteractionOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Width="120" Height="80"
+        ResizeMode="NoResize"
+        Loaded="OnWindowLoaded"
+        SizeChanged="OnWindowSizeChanged">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/FontResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            
+            <!-- Inverse visibility style for fallback -->
+            <Style x:Key="InverseVisibilityStyle" TargetType="Border">
+                <Setter Property="Visibility" Value="Visible"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ShowBackgroundImage}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            
+            <!-- Spinning animation for the button -->
+            <Storyboard x:Key="SpinAnimation">
+                <DoubleAnimation
+                    Storyboard.TargetName="ButtonRotation"
+                    Storyboard.TargetProperty="Angle"
+                    From="0" To="360"
+                    Duration="0:0:1"
+                    RepeatBehavior="Forever"/>
+            </Storyboard>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <!-- Main container using Canvas for dynamic positioning (following ScoreOverlay pattern) -->
+    <Grid>
+        <!-- Container IS the image itself, no Border needed -->
+        <Image x:Name="ContainerImage"
+               Source="{Binding BackgroundImageSource}"
+               Width="120"
+               Height="80"
+               Stretch="Fill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+        
+        <!-- Fallback only if no image available -->
+        <Border x:Name="FallbackContainer"
+                Width="120"
+                Height="80"
+                Background="#E6121212"
+                BorderBrush="#33FFD700"
+                BorderThickness="1"
+                CornerRadius="5"
+                Style="{StaticResource InverseVisibilityStyle}">
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.7" ShadowDepth="4" 
+                                BlurRadius="16" Color="Black"/>
+            </Border.Effect>
+        </Border>
+        
+        <!-- Button layer using Canvas for positioning on top of image -->
+        <Canvas x:Name="ButtonCanvas" Width="120" Height="80">
+                    
+                    <!-- Re-Analyze Button positioned dynamically -->
+                    <Border x:Name="ReAnalyzeButtonContainer"
+                            Width="40"
+                            Height="40"
+                            Background="Transparent">
+                        <Grid>
+                            <!-- Button asset image -->
+                            <Image x:Name="ButtonImage"
+                                   Source="{Binding ButtonImageSource}"
+                                   Stretch="Uniform"
+                                   Visibility="{Binding ShowButtonImage, Converter={StaticResource BoolToVis}}"
+                                   RenderTransformOrigin="0.5,0.5">
+                                <Image.RenderTransform>
+                                    <RotateTransform x:Name="ButtonRotation" Angle="0"/>
+                                </Image.RenderTransform>
+                            </Image>
+                            
+                            <!-- Fallback button when no asset available -->
+                            <Button x:Name="ReAnalyzeButton"
+                                    Width="40"
+                                    Height="40"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    IsEnabled="{Binding CanReAnalyze}"
+                                    Click="ReAnalyzeButton_Click"
+                                    Visibility="{Binding ShowButtonFallback, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding ButtonText, FallbackValue=🔄}"
+                                           RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform>
+                                        <RotateTransform x:Name="ButtonRotationFallback" Angle="0"/>
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="#FF1E1E1E"/>
+                                        <Setter Property="Foreground" Value="#FFFFD700"/>
+                                        <Setter Property="BorderBrush" Value="#FFFFD700"/>
+                                        <Setter Property="BorderThickness" Value="1"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="border"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="3">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#FF2A2A2A"/>
+                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#FF0F0F0F"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter Property="Opacity" Value="0.3"/>
+                                                            <Setter Property="Foreground" Value="#FF404040"/>
+                                                            <Setter TargetName="border" Property="Background" Value="#FF0A0A0A"/>
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="#FF404040"/>
+                                                            <Setter Property="Cursor" Value="Arrow"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                                <Button.ToolTip>
+                                    <ToolTip Content="Ask Claude to re-analyze with a fresh perspective"/>
+                                </Button.ToolTip>
+                            </Button>
+                            
+                            <!-- Clickable overlay for button image -->
+                            <Border Background="Transparent"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="ButtonImageClickArea_MouseDown"
+                                    Visibility="{Binding ShowButtonImage, Converter={StaticResource BoolToVis}}">
+                                <Border.ToolTip>
+                                    <ToolTip Content="Ask Claude to re-analyze with a fresh perspective"/>
+                                </Border.ToolTip>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Simulation Button positioned dynamically -->
+                    <Border x:Name="SimulationButtonContainer"
+                            Width="40"
+                            Height="40"
+                            Background="Transparent">
+                        <Grid>
+                            <!-- Placeholder button image -->
+                            <Image x:Name="PlaceholderButtonImage"
+                                   Source="{Binding PlaceholderButtonImageSource}"
+                                   Stretch="Uniform"
+                                   Visibility="{Binding ShowPlaceholderButtonImage, Converter={StaticResource BoolToVis}}"/>
+                            
+                            <!-- Fallback placeholder button -->
+                            <Button x:Name="PlaceholderButton"
+                                    Width="40"
+                                    Height="40"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="PlaceholderButton_Click"
+                                    Visibility="{Binding ShowPlaceholderButtonFallback, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding PlaceholderButtonText, FallbackValue=🎲}"/>
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="{Binding PlaceholderButtonBackground}"/>
+                                        <Setter Property="Foreground" Value="{Binding PlaceholderButtonForeground}"/>
+                                        <Setter Property="BorderBrush" Value="#FFFFD700"/>
+                                        <Setter Property="BorderThickness" Value="1"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="border"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="3">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter TargetName="border" Property="Opacity" Value="0.6"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                                <Button.ToolTip>
+                                    <ToolTip Content="Simulation mode (coming soon)"/>
+                                </Button.ToolTip>
+                            </Button>
+                            
+                            <!-- Clickable overlay for placeholder button image -->
+                            <Border Background="Transparent"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="PlaceholderButtonClickArea_MouseDown"
+                                    Visibility="{Binding ShowPlaceholderButtonImage, Converter={StaticResource BoolToVis}}">
+                                <Border.ToolTip>
+                                    <ToolTip Content="Simulation mode (coming soon)"/>
+                                </Border.ToolTip>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Bug Report Button positioned dynamically -->
+                    <Border x:Name="BugButtonContainer"
+                            Width="24"
+                            Height="24"
+                            Background="Transparent">
+                        <Button x:Name="ReportBugButton"
+                                Click="ReportBugButton_Click"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand">
+                            <Grid>
+                                <!-- Bug button image -->
+                                <Image Source="{Binding BugButtonImageSource}"
+                                       Stretch="Uniform"
+                                       Visibility="{Binding ShowBugButtonImage, Converter={StaticResource BoolToVis}}"/>
+                                <!-- Fallback bug icon -->
+                                <TextBlock Text="🐛" 
+                                          FontSize="16"
+                                          Visibility="{Binding ShowBugButtonFallback, Converter={StaticResource BoolToVis}}"/>
+                            </Grid>
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Button.ToolTip>
+                                <ToolTip Content="Report a bug"/>
+                            </Button.ToolTip>
+                        </Button>
+                    </Border>
+                    
+        </Canvas>
+        
+        <!-- Drag handle indicator (top area for dragging) -->
+        <Border Height="20" 
+                VerticalAlignment="Top"
+                Background="Transparent"
+                ToolTip="Drag to reposition"/>
+    </Grid>
+</Window>

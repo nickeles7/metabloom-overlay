@@ -1,0 +1,248 @@
+<UserControl x:Class="MetaBloom.AI.ArenaOverlay.Views.Dashboard.Arena.MyRunsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Loading indicator -->
+        <ProgressBar x:Name="LoadingIndicator"
+                     Grid.Row="0"
+                     IsIndeterminate="True"
+                     Height="3"
+                     VerticalAlignment="Top"
+                     Visibility="Collapsed"
+                     Foreground="#FF6EBB6E"/>
+        
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                   Text="My Arena Runs" 
+                   FontSize="24" 
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Padding="15,10,15,15"/>
+        
+        <!-- Content -->
+        <Grid Grid.Row="1">
+            <!-- Empty State Message (shows when no data) -->
+            <StackPanel x:Name="EmptyStateMessage"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Visible">
+                <TextBlock Text="Nothing here yet"
+                           FontSize="28"
+                           FontWeight="Light"
+                           Foreground="#FF9CA3AF"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,15"/>
+                <TextBlock Text="Start an Arena run in Hearthstone to see your draft progress"
+                           FontSize="14"
+                           Foreground="#FF6B7280"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           MaxWidth="400"/>
+            </StackPanel>
+            
+            <!-- Scrollable Content (tiles) -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="15,0,15,15">
+                <StackPanel>
+                <!-- Current Draft Section -->
+                <Border x:Name="CurrentDraftTile"
+                        Background="{StaticResource DashboardTileBg}" 
+                        CornerRadius="0" 
+                        Padding="15"
+                        Margin="0,0,0,10"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBlock Grid.Column="0"
+                                       Text="Current Draft" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold"
+                                       Foreground="#FF6EBB6E"
+                                       Margin="0,0,0,10"/>
+                            
+                            <!-- Export button -->
+                            <Button Grid.Column="1"
+                                    x:Name="ExportDeckButton"
+                                    Content="📋 Export Deck"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Padding="10,5"
+                                    Background="#FFD4A373"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="OnExportDeckClick"
+                                    ToolTip="Copy deck to clipboard"
+                                    Visibility="Collapsed"/>
+                        </Grid>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Hero Class -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" 
+                                       Text="Class:" 
+                                       Foreground="#FF6B7280"
+                                       Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" 
+                                       x:Name="CurrentClassText"
+                                       Text="Start an Arena run in Hearthstone" 
+                                       Foreground="White"
+                                       Margin="0,0,0,5"/>
+                            
+                            <!-- Progress -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" 
+                                       Text="Progress:" 
+                                       Foreground="#FF6B7280"
+                                       Margin="0,0,10,5"/>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                                <TextBlock x:Name="ProgressText"
+                                           Text="0/30 picks" 
+                                           Foreground="White"
+                                           Margin="0,0,10,5"/>
+                                <ProgressBar x:Name="ProgressBar"
+                                             Width="200" Height="10"
+                                             Minimum="0" Maximum="30"
+                                             Value="0"
+                                             Foreground="#FF6EBB6E"/>
+                            </StackPanel>
+                            
+                            <!-- Current Record -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" 
+                                       Text="Record:" 
+                                       Foreground="#FF6B7280"
+                                       Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" 
+                                       x:Name="CurrentRecordText"
+                                       Text="—" 
+                                       Foreground="White"
+                                       Margin="0,0,0,5"/>
+                            
+                            <!-- Cards in Deck -->
+                            <TextBlock Grid.Row="3" Grid.Column="0" 
+                                       Text="Deck Size:" 
+                                       Foreground="#FF6B7280"
+                                       Margin="0,0,10,5"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" 
+                                       x:Name="DeckSizeText"
+                                       Text="0 cards" 
+                                       Foreground="White"
+                                       Margin="0,0,0,5"/>
+                        </Grid>
+                        
+                        <!-- Current Deck List -->
+                        <Expander Header="View Current Deck" 
+                                  Margin="0,10,0,0"
+                                  Foreground="White">
+                            <Border Background="{StaticResource DashboardTileBg}" 
+                                    CornerRadius="3" 
+                                    Padding="10"
+                                    MaxHeight="200">
+                                <ItemsControl x:Name="DeckListControl"
+                                              ScrollViewer.CanContentScroll="True"
+                                              VirtualizingPanel.IsVirtualizing="True"
+                                              VirtualizingPanel.VirtualizationMode="Recycling">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" 
+                                                       Foreground="#FF9CA3AF"
+                                                       Margin="0,2"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.Template>
+                                        <ControlTemplate TargetType="ItemsControl">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                                          CanContentScroll="True">
+                                                <ItemsPresenter />
+                                            </ScrollViewer>
+                                        </ControlTemplate>
+                                    </ItemsControl.Template>
+                                </ItemsControl>
+                            </Border>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Previous Runs Section -->
+                <Border x:Name="PreviousRunsTile"
+                        Background="{StaticResource DashboardTileBg}" 
+                        CornerRadius="0" 
+                        Padding="15"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Previous Runs" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold"
+                                   Foreground="#FF6EBB6E"
+                                   Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Run history will be available in a future update" 
+                                   Foreground="#FF4B5563"
+                                   FontStyle="Italic"/>
+                        
+                        <!-- Placeholder for future run history -->
+                        <!--
+                        <ItemsControl x:Name="RunHistoryControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource DashboardTileBg}" 
+                                            CornerRadius="3" 
+                                            Padding="10"
+                                            Margin="0,0,0,5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <TextBlock Grid.Column="0" 
+                                                       Text="{Binding Class}" 
+                                                       FontWeight="Bold"
+                                                       Margin="0,0,10,0"/>
+                                            <TextBlock Grid.Column="1" 
+                                                       Text="{Binding Date}"/>
+                                            <TextBlock Grid.Column="2" 
+                                                       Text="{Binding Record}" 
+                                                       FontWeight="Bold"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        -->
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

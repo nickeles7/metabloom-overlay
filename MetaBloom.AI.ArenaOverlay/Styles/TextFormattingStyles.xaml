@@ -1,0 +1,199 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Base text styles -->
+    <Style x:Key="BaseTextStyle" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="LineHeight" Value="18"/>
+        <Setter Property="TextTrimming" Value="None"/>
+    </Style>
+    
+    <!-- Header styles -->
+    <Style x:Key="Header1Style" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Margin" Value="0,10,0,10"/>
+    </Style>
+    
+    <Style x:Key="Header2Style" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Margin" Value="0,8,0,8"/>
+    </Style>
+    
+    <Style x:Key="Header3Style" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Margin" Value="0,6,0,6"/>
+    </Style>
+    
+    <!-- Body text styles -->
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+    
+    <Style x:Key="SmallTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Opacity" Value="0.8"/>
+    </Style>
+    
+    <!-- AI Response styles -->
+    <Style x:Key="AiResponseStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="LineHeight" Value="20"/>
+        <Setter Property="Padding" Value="5"/>
+    </Style>
+    
+    <!-- Card name styles -->
+    <Style x:Key="CardNameBaseStyle" TargetType="Run">
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="TextDecorations" Value="Underline"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    
+    <Style x:Key="LegendaryCardStyle" TargetType="Run" BasedOn="{StaticResource CardNameBaseStyle}">
+        <Setter Property="Foreground" Value="#FF8000"/>
+    </Style>
+    
+    <Style x:Key="EpicCardStyle" TargetType="Run" BasedOn="{StaticResource CardNameBaseStyle}">
+        <Setter Property="Foreground" Value="#A335EE"/>
+    </Style>
+    
+    <Style x:Key="RareCardStyle" TargetType="Run" BasedOn="{StaticResource CardNameBaseStyle}">
+        <Setter Property="Foreground" Value="#0070DD"/>
+    </Style>
+    
+    <Style x:Key="CommonCardStyle" TargetType="Run" BasedOn="{StaticResource CardNameBaseStyle}">
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+    
+    <Style x:Key="FreeCardStyle" TargetType="Run" BasedOn="{StaticResource CardNameBaseStyle}">
+        <Setter Property="Foreground" Value="#969696"/>
+    </Style>
+    
+    <!-- System message styles -->
+    <Style x:Key="SystemMessageStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="Background" Value="#1A000000"/>
+        <Setter Property="Margin" Value="0,5"/>
+    </Style>
+    
+    <Style x:Key="InfoMessageStyle" TargetType="TextBlock" BasedOn="{StaticResource SystemMessageStyle}">
+        <Setter Property="Foreground" Value="#6495ED"/>
+    </Style>
+    
+    <Style x:Key="SuccessMessageStyle" TargetType="TextBlock" BasedOn="{StaticResource SystemMessageStyle}">
+        <Setter Property="Foreground" Value="#32CD32"/>
+    </Style>
+    
+    <Style x:Key="WarningMessageStyle" TargetType="TextBlock" BasedOn="{StaticResource SystemMessageStyle}">
+        <Setter Property="Foreground" Value="#FFA500"/>
+    </Style>
+    
+    <Style x:Key="ErrorMessageStyle" TargetType="TextBlock" BasedOn="{StaticResource SystemMessageStyle}">
+        <Setter Property="Foreground" Value="#FF4545"/>
+    </Style>
+    
+    <!-- Code styles -->
+    <Style x:Key="InlineCodeStyle" TargetType="Run">
+        <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+        <Setter Property="Background" Value="#1A000000"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
+    
+    <Style x:Key="CodeBlockStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+        <Setter Property="Background" Value="#1A000000"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="Margin" Value="5,10"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
+    
+    <!-- List styles -->
+    <Style x:Key="ListItemStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="Margin" Value="20,2,0,2"/>
+    </Style>
+    
+    <!-- Score display styles -->
+    <Style x:Key="ScoreTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+    
+    <Style x:Key="HighScoreStyle" TargetType="TextBlock" BasedOn="{StaticResource ScoreTextStyle}">
+        <Setter Property="Foreground" Value="#FFD700"/>
+    </Style>
+    
+    <Style x:Key="MediumScoreStyle" TargetType="TextBlock" BasedOn="{StaticResource ScoreTextStyle}">
+        <Setter Property="Foreground" Value="#90EE90"/>
+    </Style>
+    
+    <Style x:Key="LowScoreStyle" TargetType="TextBlock" BasedOn="{StaticResource ScoreTextStyle}">
+        <Setter Property="Foreground" Value="#FFA500"/>
+    </Style>
+    
+    <!-- Pick header styles -->
+    <Style x:Key="PickHeaderStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#FFD700"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,5"/>
+    </Style>
+    
+    <!-- Placeholder styles -->
+    <Style x:Key="PlaceholderStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#66FFFFFF"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    
+    <!-- ScrollViewer styles -->
+    <Style x:Key="FormattedTextScrollViewer" TargetType="ScrollViewer">
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="CanContentScroll" Value="True"/>
+        <Setter Property="PanningMode" Value="VerticalOnly"/>
+    </Style>
+    
+    <!-- RichTextBox styles -->
+    <Style x:Key="FormattedRichTextBox" TargetType="RichTextBox">
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="IsDocumentEnabled" Value="True"/>
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+    </Style>
+    
+    <!-- Animations -->
+    <Storyboard x:Key="FadeInStoryboard">
+        <DoubleAnimation From="0" To="1" Duration="0:0:0.3"
+                       Storyboard.TargetProperty="Opacity"/>
+    </Storyboard>
+    
+    <Storyboard x:Key="StreamingPulseStoryboard">
+        <DoubleAnimation From="0.7" To="1" Duration="0:0:0.5"
+                       Storyboard.TargetProperty="Opacity"
+                       AutoReverse="True" RepeatBehavior="Forever"/>
+    </Storyboard>
+    
+    <!-- Streaming indicator style -->
+    <Style x:Key="StreamingIndicatorStyle" TargetType="Border">
+        <Setter Property="Background" Value="#33FFD700"/>
+        <Setter Property="CornerRadius" Value="3"/>
+        <Setter Property="Padding" Value="5,2"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+    
+</ResourceDictionary>

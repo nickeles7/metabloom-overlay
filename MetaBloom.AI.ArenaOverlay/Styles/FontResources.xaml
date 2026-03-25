@@ -1,0 +1,97 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:System="clr-namespace:System;assembly=mscorlib">
+    
+    <!-- Font Family Definitions -->
+    <!-- Helvetica Neue with fallbacks for systems that don't have it -->
+    <FontFamily x:Key="PrimaryFont">Helvetica Neue, Helvetica, Arial, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="PrimaryFontLight">Helvetica Neue Light, Helvetica Neue, Helvetica, Arial, Segoe UI Light, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="PrimaryFontMedium">Helvetica Neue Medium, Helvetica Neue, Helvetica, Arial, Segoe UI Semibold, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="PrimaryFontBold">Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial Bold, Segoe UI Bold, Segoe UI, sans-serif</FontFamily>
+    
+    <!-- Tomorrow font for ChatOverlay (Google Font) -->
+    <FontFamily x:Key="TomorrowFont">Tomorrow, Roboto, Segoe UI, Arial, sans-serif</FontFamily>
+    <FontFamily x:Key="TomorrowFontMedium">Tomorrow Medium, Tomorrow, Roboto Medium, Segoe UI Semibold, Arial, sans-serif</FontFamily>
+    <FontFamily x:Key="TomorrowFontBold">Tomorrow Bold, Tomorrow, Roboto Bold, Segoe UI Bold, Arial Bold, sans-serif</FontFamily>
+    
+    <!-- Fallback font for systems without Helvetica Neue -->
+    <FontFamily x:Key="FallbackFont">Segoe UI, Arial, sans-serif</FontFamily>
+    
+    <!-- Font Sizes (matching existing theme) -->
+    <System:Double x:Key="TinyFontSize">10</System:Double>
+    <System:Double x:Key="SmallFontSize">12</System:Double>
+    <System:Double x:Key="NormalFontSize">14</System:Double>
+    <System:Double x:Key="MediumFontSize">16</System:Double>
+    <System:Double x:Key="LargeFontSize">18</System:Double>
+    <System:Double x:Key="ExtraLargeFontSize">20</System:Double>
+    <System:Double x:Key="HugeFontSize">24</System:Double>
+    
+    <!-- Score Overlay Specific Font Sizes -->
+    <System:Double x:Key="ScoreValueSize">18</System:Double>
+    <System:Double x:Key="ScoreLabelSize">14</System:Double>
+    <System:Double x:Key="WinRateSize">14</System:Double>
+    
+    <!-- Chat Overlay Specific Font Sizes -->
+    <System:Double x:Key="ChatTextSize">14</System:Double>
+    <System:Double x:Key="ChatHeaderSize">16</System:Double>
+    
+    <!-- Font Weights -->
+    <FontWeight x:Key="LightWeight">Light</FontWeight>
+    <FontWeight x:Key="NormalWeight">Normal</FontWeight>
+    <FontWeight x:Key="MediumWeight">Medium</FontWeight>
+    <FontWeight x:Key="SemiBoldWeight">SemiBold</FontWeight>
+    <FontWeight x:Key="BoldWeight">Bold</FontWeight>
+    
+    <!-- Text Styles for Score Overlay -->
+    <Style x:Key="ScoreValueStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontBold}"/>
+        <Setter Property="FontSize" Value="{StaticResource ScoreValueSize}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style x:Key="ScoreLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFontMedium}"/>
+        <Setter Property="FontSize" Value="{StaticResource ScoreLabelSize}"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <Style x:Key="WinRateValueStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+        <Setter Property="FontSize" Value="{StaticResource WinRateSize}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+    
+    <!-- Text Styles for Chat Overlay -->
+    <Style x:Key="ChatTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TomorrowFont}"/>
+        <Setter Property="FontSize" Value="{StaticResource ChatTextSize}"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="#413018"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    
+    <Style x:Key="ChatBoldStyle" TargetType="Run">
+        <Setter Property="FontFamily" Value="{StaticResource TomorrowFontBold}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    
+    <Style x:Key="ChatItalicStyle" TargetType="Run">
+        <Setter Property="FontFamily" Value="{StaticResource TomorrowFont}"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+    </Style>
+    
+    <!-- Embedded Font Support (if you provide font files) -->
+    <!-- 
+    To use embedded fonts, place .ttf or .otf files in Assets\Fonts\ and uncomment:
+    
+    <FontFamily x:Key="HelveticaNeueEmbedded">
+        pack://application:,,,/Assets/Fonts/#Helvetica Neue
+    </FontFamily>
+    
+    Then replace PrimaryFont references with HelveticaNeueEmbedded
+    -->
+    
+</ResourceDictionary>

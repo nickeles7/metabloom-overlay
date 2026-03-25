@@ -1,0 +1,92 @@
+<UserControl x:Class="MetaBloom.AI.ArenaOverlay.Controls.FormattedTextView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="400">
+    
+    <UserControl.Resources>
+        <!-- Default text animations -->
+        <Storyboard x:Key="FadeInAnimation">
+            <DoubleAnimation From="0" To="1" Duration="0:0:0.3"
+                           Storyboard.TargetProperty="Opacity"/>
+        </Storyboard>
+        
+        <Storyboard x:Key="StreamingPulse">
+            <DoubleAnimation From="0.7" To="1" Duration="0:0:0.5"
+                           Storyboard.TargetProperty="Opacity"
+                           AutoReverse="True" RepeatBehavior="Forever"/>
+        </Storyboard>
+        
+        <!-- Text element styles -->
+        <Style x:Key="CardNameStyle" TargetType="Run">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="CodeStyle" TargetType="Run">
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="Background" Value="#1A000000"/>
+        </Style>
+        
+        <Style x:Key="HeaderStyle" TargetType="Run">
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <!-- Main scrollable content area -->
+        <ScrollViewer x:Name="ContentScrollViewer"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      CanContentScroll="True">
+            
+            <!-- TextBlock for simple text, RichTextBox for complex formatting -->
+            <Grid>
+                <!-- Simple text display (default) -->
+                <TextBlock x:Name="SimpleTextBlock"
+                           TextWrapping="Wrap"
+                           LineHeight="18"
+                           Visibility="Visible"/>
+                
+                <!-- Rich text display (for complex formatting) -->
+                <RichTextBox x:Name="RichTextBox"
+                             IsReadOnly="True"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Visibility="Collapsed"
+                             IsDocumentEnabled="True"
+                             ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <RichTextBox.Resources>
+                        <Style TargetType="{x:Type Paragraph}">
+                            <Setter Property="Margin" Value="0,5,0,5"/>
+                        </Style>
+                    </RichTextBox.Resources>
+                </RichTextBox>
+                
+                <!-- Streaming indicator DISABLED - clean container design -->
+                <!-- Keeping structure but forcing hidden to prevent any code from showing it -->
+                <Border x:Name="StreamingIndicator"
+                        Visibility="Collapsed"
+                        IsHitTestVisible="False"
+                        Opacity="0"/>
+            </Grid>
+        </ScrollViewer>
+        
+        <!-- Empty state placeholder -->
+        <TextBlock x:Name="PlaceholderText"
+                   Text="No content to display"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="#66FFFFFF"
+                   FontStyle="Italic"
+                   Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

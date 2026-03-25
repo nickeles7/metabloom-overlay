@@ -1,0 +1,64 @@
+<!-- Views/HeroWinrateOverlay.xaml -->
+<Window x:Class="MetaBloom.AI.ArenaOverlay.Views.HeroWinrateOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        IsHitTestVisible="False"
+        Loaded="OnWindowLoaded">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/FontResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            
+            <!-- Winrate text style - single TextBlock -->
+            <Style x:Key="WinrateTextStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Style>
+            
+            <!-- Hero name style -->
+            <Style x:Key="HeroNameStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#CCFFFFFF"/>
+                <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0,2,0,0"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <!-- Main container - Canvas for absolute positioning -->
+    <Canvas Background="Transparent">
+        <!-- Left Hero Winrate - Absolute position -->
+        <TextBlock Text="{Binding LeftHero.FormattedWinrate}"
+                   Canvas.Left="{Binding LeftHeroX}"
+                   Canvas.Top="30"
+                   Style="{StaticResource WinrateTextStyle}"
+                   Visibility="{Binding LeftHero.IsVisible, Converter={StaticResource BoolToVis}}"/>
+        
+        <!-- Center Hero Winrate - Absolute position -->
+        <TextBlock Text="{Binding CenterHero.FormattedWinrate}"
+                   Canvas.Left="{Binding CenterHeroX}"
+                   Canvas.Top="30"
+                   Style="{StaticResource WinrateTextStyle}"
+                   Visibility="{Binding CenterHero.IsVisible, Converter={StaticResource BoolToVis}}"/>
+        
+        <!-- Right Hero Winrate - Absolute position -->
+        <TextBlock Text="{Binding RightHero.FormattedWinrate}"
+                   Canvas.Left="{Binding RightHeroX}"
+                   Canvas.Top="30"
+                   Style="{StaticResource WinrateTextStyle}"
+                   Visibility="{Binding RightHero.IsVisible, Converter={StaticResource BoolToVis}}"/>
+    </Canvas>
+</Window>

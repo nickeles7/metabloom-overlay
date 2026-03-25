@@ -1,0 +1,364 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+    
+    <!-- Dark Gamer Theme Colors -->
+    <SolidColorBrush x:Key="HearthstoneBlue" Color="#FF2563EB"/>
+    <SolidColorBrush x:Key="HearthstoneBlueHover" Color="#FF3B82F6"/>
+    <SolidColorBrush x:Key="HearthstoneBluePressed" Color="#FF1D4ED8"/>
+    <SolidColorBrush x:Key="HearthstoneBlueBorder" Color="#FF1E40AF"/>
+    <SolidColorBrush x:Key="HearthstonePurple" Color="#FF9333EA"/>
+    <SolidColorBrush x:Key="HearthstoneGreen" Color="#FF22C55E"/>
+    <SolidColorBrush x:Key="HearthstoneRed" Color="#FFEF4444"/>
+    <SolidColorBrush x:Key="HearthstoneWarning" Color="#FFF59E0B"/>
+    <SolidColorBrush x:Key="HearthstoneGold" Color="#FFD4A373"/>
+    <SolidColorBrush x:Key="HearthstoneDark" Color="#FF0D0F14"/>
+    <SolidColorBrush x:Key="HearthstoneCard" Color="#FF111418"/>
+    <SolidColorBrush x:Key="HearthstoneCardHover" Color="#FF1F2937"/>
+    <SolidColorBrush x:Key="HearthstoneText" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="HearthstoneTextSecondary" Color="#FFE5E7EB"/>
+    <SolidColorBrush x:Key="HearthstoneTextMuted" Color="#FF9CA3AF"/>
+    <SolidColorBrush x:Key="HearthstoneTextDimmed" Color="#FF6B7280"/>
+    <SolidColorBrush x:Key="HearthstoneBorder" Color="#FF1F2937"/>
+    <SolidColorBrush x:Key="HearthstoneBorderLight" Color="#FF374151"/>
+    
+    <!-- Dashboard specific colors - Dark Gamer Theme -->
+    <SolidColorBrush x:Key="DashboardBackground" Color="#FF0D0F14"/>
+    <SolidColorBrush x:Key="DashboardSidebarBg" Color="#FF111418"/>
+    <SolidColorBrush x:Key="DashboardSidebarHeaderBg" Color="#FF0B0E12"/>
+    <SolidColorBrush x:Key="DashboardSidebarFooterBg" Color="#FF0B0E12"/>
+    <SolidColorBrush x:Key="DashboardTopBarBg" Color="#FF1A1E25"/>
+    <SolidColorBrush x:Key="DashboardContentBg" Color="#FF0D0F14"/>
+    <SolidColorBrush x:Key="DashboardStatusBarBg" Color="#FF0B0E12"/>
+    
+    <!-- Unified tile color -->
+    <SolidColorBrush x:Key="DashboardTileBg" Color="#FF111418"/>
+    
+    <!-- Layout dimensions for Grid definitions (GridLength type) -->
+    <GridLength x:Key="SidebarWidth">60</GridLength>
+    <GridLength x:Key="TopBarHeight">40</GridLength>
+    <GridLength x:Key="StatusBarHeight">20</GridLength>
+    
+    <!-- Layout dimensions for general use (Double type) -->
+    <system:Double x:Key="NavButtonHeightValue">60</system:Double>
+    <system:Double x:Key="TopBarHeightValue">40</system:Double>
+    <system:Double x:Key="StatusBarHeightValue">20</system:Double>
+    
+    <!-- Modern gaming overlay colors -->
+    <SolidColorBrush x:Key="ModernBlue" Color="#FF4A9EFF"/>
+    <SolidColorBrush x:Key="ModernTextPrimary" Color="#D9FFFFFF"/>
+    <SolidColorBrush x:Key="ModernTextSecondary" Color="#99FFFFFF"/>
+    <SolidColorBrush x:Key="ModernTextMuted" Color="#66FFFFFF"/>
+    <SolidColorBrush x:Key="ModernTextDim" Color="#33FFFFFF"/>
+    <SolidColorBrush x:Key="ModernBorder" Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="ModernBorderFocus" Color="#804A9EFF"/>
+    <SolidColorBrush x:Key="ModernMessageBg" Color="#08FFFFFF"/>
+    <SolidColorBrush x:Key="ModernMessageHover" Color="#0DFFFFFF"/>
+    
+    <!-- Navigation button colors -->
+    <SolidColorBrush x:Key="NavButtonActiveBg" Color="#FF2A3A5A"/>
+    <SolidColorBrush x:Key="NavButtonHoverBg" Color="#FF2A6BA0"/>
+    
+    <!-- Connection status colors -->
+    <SolidColorBrush x:Key="ConnectionActiveColor" Color="#FF90EE90"/>
+    <SolidColorBrush x:Key="ConnectionInactiveColor" Color="#FF4B5563"/>
+    <SolidColorBrush x:Key="ConnectionErrorColor" Color="#FFFF6B6B"/>
+    
+    <!-- Enhanced Navigation Button Style with animations -->
+    <Style x:Key="EnhancedNavButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource HearthstoneBlue}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Height" Value="60"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scale" ScaleX="1" ScaleY="1"/>
+                                <TranslateTransform x:Name="translate" X="0" Y="0"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="MouseEnter">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1.05" Duration="0:0:0.15">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1.05" Duration="0:0:0.15">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <ColorAnimation Storyboard.TargetName="border"
+                                                  Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                  To="#FF2A6BA0" Duration="0:0:0.15"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="MouseLeave">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1" Duration="0:0:0.15">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1" Duration="0:0:0.15">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut"/>
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <ColorAnimation Storyboard.TargetName="border"
+                                                  Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                  To="#FF1E5B8C" Duration="0:0:0.15"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="PreviewMouseDown">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="0.95" Duration="0:0:0.05"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="0.95" Duration="0:0:0.05"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="PreviewMouseUp">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1" Duration="0:0:0.05"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1" Duration="0:0:0.05"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="#FF1F2937"/>
+                            <Setter Property="Foreground" Value="#FF4B5563"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Modern Tab Button Style -->
+    <Style x:Key="ModernTabButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#66FFFFFF"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0,8"/>
+        <Setter Property="Margin" Value="0,0,20,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}" 
+                                Name="TabBorder"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <Border x:Name="UnderlineBorder"
+                                BorderThickness="0,0,0,2"
+                                BorderBrush="#FF4A9EFF"
+                                Margin="0,0,0,-2"
+                                Opacity="0"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="#99FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Active Tab Button Style -->
+    <Style x:Key="ActiveTabButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernTabButtonStyle}">
+        <Setter Property="Foreground" Value="#CCFFFFFF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}" 
+                                Name="TabBorder"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <Border BorderThickness="0,0,0,2"
+                                BorderBrush="#FF4A9EFF"
+                                Margin="0,0,0,-2"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Enhanced Tab Button Style (for backwards compatibility) -->
+    <Style x:Key="EnhancedTabButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernTabButtonStyle}"/>
+    
+    <!-- Settings Button Style -->
+    <Style x:Key="SettingsButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="20"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <RotateTransform x:Name="rotation" Angle="0"/>
+                        </Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="MouseEnter">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="rotation"
+                                                   Storyboard.TargetProperty="Angle"
+                                                   To="90" Duration="0:0:0.3"/>
+                                    <ColorAnimation Storyboard.TargetName="border"
+                                                  Storyboard.TargetProperty="Background.(SolidColorBrush.Color)"
+                                                  To="#33FFFFFF" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="MouseLeave">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="rotation"
+                                                   Storyboard.TargetProperty="Angle"
+                                                   To="0" Duration="0:0:0.3"/>
+                                    <ColorAnimation Storyboard.TargetName="border"
+                                                  Storyboard.TargetProperty="Background.(SolidColorBrush.Color)"
+                                                  To="Transparent" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Export Button Style -->
+    <Style x:Key="ExportButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource HearthstoneGold}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" 
+                            Background="{TemplateBinding Background}" 
+                            CornerRadius="3"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="scale" ScaleX="1" ScaleY="1"/>
+                        </Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="MouseEnter">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1.05" Duration="0:0:0.1"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1.05" Duration="0:0:0.1"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="MouseLeave">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1" Duration="0:0:0.1"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1" Duration="0:0:0.1"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="PreviewMouseDown">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="0.95" Duration="0:0:0.05"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="0.95" Duration="0:0:0.05"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="PreviewMouseUp">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleX"
+                                                   To="1" Duration="0:0:0.05"/>
+                                    <DoubleAnimation Storyboard.TargetName="scale"
+                                                   Storyboard.TargetProperty="ScaleY"
+                                                   To="1" Duration="0:0:0.05"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

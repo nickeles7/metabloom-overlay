@@ -1,0 +1,42 @@
+<Application x:Class="MetaBloom.AI.ArenaOverlay.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Font Resources -->
+                <ResourceDictionary Source="Styles/FontResources.xaml"/>
+                <!-- Theme Definitions -->
+                <ResourceDictionary Source="Styles/ThemeDefinitions.xaml"/>
+                <!-- Dashboard Theme -->
+                <ResourceDictionary Source="Resources/DashboardTheme.xaml"/>
+                <!-- ControlPanel Theme -->
+                <ResourceDictionary Source="Resources/ControlPanelTheme.xaml"/>
+                <!-- Converters -->
+                <ResourceDictionary Source="Resources/Converters.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <Style x:Key="OverlayTextStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource PrimaryFontBold}"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect ShadowDepth="2" BlurRadius="4" Color="Black" Opacity="0.8"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        
+            <Style x:Key="CardOptionBorder" TargetType="Border">
+                <Setter Property="Background" Value="#AA000000"/>
+                <Setter Property="BorderBrush" Value="#FFD700"/>
+                <Setter Property="BorderThickness" Value="2"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="Margin" Value="10"/>
+                <Setter Property="Padding" Value="15,10"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

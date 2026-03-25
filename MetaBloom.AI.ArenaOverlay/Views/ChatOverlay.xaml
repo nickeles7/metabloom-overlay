@@ -1,0 +1,139 @@
+<!-- Views/ChatOverlay.xaml -->
+<Window x:Class="MetaBloom.AI.ArenaOverlay.Views.ChatOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:MetaBloom.AI.ArenaOverlay.Controls"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Width="720" Height="140"
+        ResizeMode="NoResize"
+        Loaded="OnWindowLoaded">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/FontResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            
+            <!-- Inverse visibility converter for fallback -->
+            <Style x:Key="InverseVisibilityStyle" TargetType="Border">
+                <Setter Property="Visibility" Value="Visible"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ShowBackgroundImage}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            
+            <!-- Dark gray text style for parchment background -->
+            <Style x:Key="DarkGrayTextStyle" TargetType="TextBlock" BasedOn="{StaticResource ChatTextStyle}">
+                <Setter Property="Foreground" Value="#FF3C3C3C"/>
+                <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <!-- Layered container with parchment and border -->
+    <Grid>
+        <!-- Layer 1: Parchment background -->
+        <Border x:Name="ParchmentContainer"
+                CornerRadius="12"
+                Margin="15">
+            <!-- Shadow for depth -->
+            <Border.Effect>
+                <DropShadowEffect Opacity="0.8" 
+                                ShadowDepth="5" 
+                                BlurRadius="18" 
+                                Color="Black"/>
+            </Border.Effect>
+            
+            <!-- Background will be set in code-behind to avoid path issues -->
+        </Border>
+        
+        <!-- Layer 2: Container border image (ornamental frame) -->
+        <Image x:Name="ContainerImage"
+               Source="pack://siteoforigin:,,,/Assets/Images/ChatOverlay/container_chat.png"
+               Stretch="Fill"
+               IsHitTestVisible="False"/>
+        
+        <!-- Layer 3: Semi-transparent white inner container (nested within parchment area) -->
+        <Border x:Name="InnerTextContainer"
+                Background="#1AFFFFFF"
+                CornerRadius="8"
+                Margin="30,20,30,20"
+                IsHitTestVisible="False">
+            <!-- Optional: Add subtle inner border for definition -->
+            <Border.BorderBrush>
+                <SolidColorBrush Color="#0DFFFFFF" Opacity="0.3"/>
+            </Border.BorderBrush>
+            <Border.BorderThickness>1</Border.BorderThickness>
+        </Border>
+        
+        <!-- Layer 4: Content with proper padding (now on top of inner container) -->
+        <Grid Margin="35,25,35,25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- AI Response Text with dark text for parchment background -->
+            <controls:FormattedTextView x:Name="AiResponseView"
+                                      Grid.Column="0"
+                                      Source="{Binding FormattedAiResponse}"
+                                      TextType="AiResponse"
+                                      Theme="Light"
+                                      IsStreaming="{Binding IsAiStreaming}"
+                                      PlaceholderTextContent=""
+                                      AutoScroll="False"
+                                      MaxHeight="90"
+                                      VerticalAlignment="Center"
+                                      FontSize="16"
+                                      Foreground="#413018"
+                                      FontFamily="{StaticResource TomorrowFont}"/>
+            
+            <!-- Open Full Chat Button -->
+            <Button x:Name="OpenChatButton"
+                    Grid.Column="1"
+                    Width="30"
+                    Height="30"
+                    Margin="5,0,0,0"
+                    VerticalAlignment="Center"
+                    Background="Transparent"
+                    BorderBrush="#66FFD700"
+                    BorderThickness="1"
+                    Cursor="Hand"
+                    ToolTip="Open full chat with Claude"
+                    Click="OnOpenChatClicked">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="4">
+                                        <TextBlock Text="💬" 
+                                                   FontSize="16"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#22FFD700"/>
+                                            <Setter Property="BorderBrush" Value="#FFD700"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

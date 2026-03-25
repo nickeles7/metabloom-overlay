@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B8F0A4D5-2C3E-4A6B-9D8E-1F2A3B4C5D6E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MetaBloom.AI.ArenaOverlay</RootNamespace>
+    <AssemblyName>MetaBloom.AI.ArenaOverlay</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>9.0</LangVersion>
+    <BaseOutputPath>$(MSBuildProjectDirectory)\..\..\build\out\</BaseOutputPath>
+    <RuntimeIdentifiers>win-x86;win-x64;win</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>MetaBloom.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Core Dependencies -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="7.0.0" />
+
+    <!-- JSON and HTTP -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Squirrel.Windows" Version="2.0.1" />
+    <PackageReference Include="Squirrel.Windows" Version="2.0.1" />
+    <PackageReference Include="System.Text.Json" Version="7.0.3" />
+    <PackageReference Include="RestSharp" Version="110.2.0" />
+
+    <!-- UI and MVVM -->
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
+
+    <!-- Resilience and Logging -->
+    <PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />
+    <PackageReference Include="Serilog" Version="3.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="7.0.0" />
+
+    <!-- System References -->
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="Views\ChatOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ScoreOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\HeroWinrateOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\InteractionOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CoverageOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\DeckTrackerOverlay.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\MainDashboard.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\DashboardTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Dashboard\OverlayControlsPopup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\ComingSoonView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\Arena\MyRunsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\Arena\ChatView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\Arena\StatsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Dashboard\Arena\ArenaNavigationView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\ShellWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Controls\PrimaryNav.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Controls\SubNav.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\MetaForgeAI\ChatHostView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Profile\AccountView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Profile\RunsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Profile\StatsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Profile\LoginView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Settings\GeneralView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Settings\OverlaysView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Settings\AIConfigView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Settings\HotkeysView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ControlPanel\Tabs\Settings\AdvancedView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resources\ControlPanelTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\Converters.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\FormattedTextView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\TextFormattingStyles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\ThemeDefinitions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\FontResources.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ChatOverlay.xaml.cs">
+      <DependentUpon>ChatOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ScoreOverlay.xaml.cs">
+      <DependentUpon>ScoreOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\HeroWinrateOverlay.xaml.cs">
+      <DependentUpon>HeroWinrateOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\InteractionOverlay.xaml.cs">
+      <DependentUpon>InteractionOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\CoverageOverlay.xaml.cs">
+      <DependentUpon>CoverageOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\DeckTrackerOverlay.xaml.cs">
+      <DependentUpon>DeckTrackerOverlay.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\MainDashboard.xaml.cs">
+      <DependentUpon>MainDashboard.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\ShellWindow.xaml.cs">
+      <DependentUpon>ShellWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Controls\PrimaryNav.xaml.cs">
+      <DependentUpon>PrimaryNav.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Controls\SubNav.xaml.cs">
+      <DependentUpon>SubNav.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\MetaForgeAI\ChatHostView.xaml.cs">
+      <DependentUpon>ChatHostView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Profile\AccountView.xaml.cs">
+      <DependentUpon>AccountView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Profile\RunsView.xaml.cs">
+      <DependentUpon>RunsView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Profile\StatsView.xaml.cs">
+      <DependentUpon>StatsView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Profile\LoginView.xaml.cs">
+      <DependentUpon>LoginView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Settings\GeneralView.xaml.cs">
+      <DependentUpon>GeneralView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Settings\OverlaysView.xaml.cs">
+      <DependentUpon>OverlaysView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Settings\AIConfigView.xaml.cs">
+      <DependentUpon>AIConfigView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Settings\HotkeysView.xaml.cs">
+      <DependentUpon>HotkeysView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ControlPanel\Tabs\Settings\AdvancedView.xaml.cs">
+      <DependentUpon>AdvancedView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewModels\ControlPanel\ShellViewModel.cs" />
+    <Compile Include="ViewModels\ControlPanel\Auth\AuthStore.cs" />
+    <Compile Include="ViewModels\ControlPanel\Profile\LoginViewModel.cs" />
+    <Compile Include="ViewModels\ControlPanel\Profile\AccountViewModel.cs" />
+    <Compile Include="Services\ControlPanel\IAuthService.cs" />
+    <Compile Include="Services\ControlPanel\FakeAuthService.cs" />
+    <Compile Include="Services\ControlPanel\RealAuthService.cs" />
+    <Compile Include="Services\ControlPanel\CredentialService.cs" />
+    <Compile Include="Services\ControlPanel\FirebaseConfig.cs" />
+    <Compile Include="Services\ControlPanel\GoogleOAuthHelper.cs" />
+    <Compile Include="Converters\BoolToTooltipConverter.cs" />
+    <Compile Include="Converters\InverseBooleanConverter.cs" />
+    <Compile Include="Converters\NullToVisibilityConverter.cs" />
+    <Compile Include="Converters\BoolToColorConverter.cs" />
+    <Compile Include="Views\Dashboard\OverlayControlsPopup.xaml.cs">
+      <DependentUpon>OverlayControlsPopup.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\ComingSoonView.xaml.cs">
+      <DependentUpon>ComingSoonView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\Arena\MyRunsView.xaml.cs">
+      <DependentUpon>MyRunsView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\Arena\ChatView.xaml.cs">
+      <DependentUpon>ChatView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\Arena\StatsView.xaml.cs">
+      <DependentUpon>StatsView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\Dashboard\Arena\ArenaNavigationView.xaml.cs">
+      <DependentUpon>ArenaNavigationView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Services\OverlayManager.cs" />
+    <Compile Include="Services\CardHighlightService.cs" />
+    <Compile Include="Models\CardPayload.cs" />
+    <Compile Include="Models\ChatMessage.cs" />
+    <Compile Include="Models\ReAnalysisContext.cs" />
+    <Compile Include="Models\AnthropicModels.cs" />
+    <Compile Include="Models\EnhancedCardPayload.cs" />
+    <Compile Include="Models\PromptConfiguration.cs" />
+    <Compile Include="Models\OverlayHydrationPolicy.cs" />
+    <Compile Include="Helpers\Win32Helper.cs" />
+    <Compile Include="Services\Interfaces\IAiService.cs" />
+    <Compile Include="Services\Interfaces\ICardDetectionService.cs" />
+    <Compile Include="Services\Interfaces\ICardTranslationService.cs" />
+    <Compile Include="Services\Interfaces\IHeroDetectionService.cs" />
+    <Compile Include="Services\Interfaces\IEventBus.cs" />
+    <Compile Include="Services\Interfaces\IMindVisionService.cs" />
+    <Compile Include="Services\Interfaces\IScoreEngine.cs" />
+    <Compile Include="Services\Interfaces\IDraftOrchestrator.cs" />
+    <Compile Include="Services\Interfaces\IMatrixBuilder.cs" />
+    <Compile Include="Services\Interfaces\IMatrixCacheService.cs" />
+    <Compile Include="Services\Interfaces\IPipeline.cs" />
+    <Compile Include="Services\Interfaces\IDeckTrackingService.cs" />
+    <Compile Include="Services\Interfaces\IWindowManager.cs" />
+    <Compile Include="Services\Interfaces\IZOrderService.cs" />
+    <Compile Include="Services\Interfaces\IGameStateService.cs" />
+    <Compile Include="Services\Interfaces\IPromptService.cs" />
+    <Compile Include="Services\Interfaces\IReAnalysisService.cs" />
+    <Compile Include="Services\Interfaces\IResponseComparisonLogger.cs" />
+    <Compile Include="Services\ResponseComparisonLogger.cs" />
+    <Compile Include="Services\CardDetectionService.cs" />
+    <Compile Include="Services\CardTranslationService.cs" />
+    <Compile Include="Services\HeroDetectionService.cs" />
+    <Compile Include="Services\EventBus.cs" />
+    <Compile Include="Services\MindVisionService.cs" />
+    <Compile Include="Services\CloudScoreEngine.cs" />
+    <Compile Include="Services\CloudClaudeService.cs" />
+    <Compile Include="Services\DraftOrchestrator.cs" />
+    <Compile Include="Services\ReAnalysisOrchestrator.cs" />
+    <Compile Include="Services\MatrixBuilderService.cs" />
+    <Compile Include="Services\MatrixCacheService.cs" />
+    <Compile Include="Services\DeckTrackingService.cs" />
+    <Compile Include="Services\WindowManager.cs" />
+    <Compile Include="Services\ZOrderService.cs" />
+    <Compile Include="Services\SystemTrayManager.cs" />
+    <Compile Include="Services\GameStateService.cs" />
+    <Compile Include="Services\PromptService.cs" />
+    <Compile Include="Services\Interfaces\ITextFormatterService.cs" />
+    <Compile Include="Services\Interfaces\IAssetService.cs" />
+    <Compile Include="Services\Interfaces\ICoverageService.cs" />
+    <Compile Include="Services\Interfaces\ICardImageService.cs" />
+    <Compile Include="Services\TextFormatting\TextFormatterService.cs" />
+    <Compile Include="Services\TextFormatting\TextThemes.cs" />
+    <Compile Include="Services\AssetService.cs" />
+    <Compile Include="Services\CoverageService.cs" />
+    <Compile Include="Services\CardImageService.cs" />
+    <!-- Phase 0.5 Bootstrap Services -->
+    <Compile Include="Services\Interfaces\IHearthstoneMonitor.cs" />
+    <Compile Include="Services\HearthstoneMonitor.cs" />
+    <Compile Include="Services\Interfaces\IBootstrapService.cs" />
+    <Compile Include="Services\BootstrapService.cs" />
+    <!-- Hydration Services -->
+    <Compile Include="Services\Interfaces\IDraftSessionService.cs" />
+    <Compile Include="Services\Interfaces\ISessionPersistence.cs" />
+    <Compile Include="Services\Interfaces\IScoresService.cs" />
+    <Compile Include="Services\Interfaces\IDeckService.cs" />
+    <Compile Include="Services\DraftSessionService.cs" />
+    <Compile Include="Services\SessionPersistence.cs" />
+    <Compile Include="Services\ScoresService.cs" />
+    <Compile Include="Services\DeckService.cs" />
+    <Compile Include="Events\ArenaEvents.cs" />
+    <Compile Include="Events\OpenDashboardChatEvent.cs" />
+    <Compile Include="Models\TrackedCard.cs" />
+    <Compile Include="Models\DraftSession.cs" />
+    <Compile Include="Models\Matrices\DecisionGradientMatrix.cs" />
+    <Compile Include="Models\Matrices\ArchetypeCoherenceMatrix.cs" />
+    <Compile Include="Models\Matrices\CoverageSaturationMatrix.cs" />
+    <Compile Include="Models\Matrices\ManaEfficiencyMatrix.cs" />
+    <Compile Include="Models\Matrices\RiskAssessmentMatrix.cs" />
+    <Compile Include="Models\Matrices\WinratePerformanceMatrix.cs" />
+    <Compile Include="Models\Matrices\TextSynergyMatrix.cs" />
+    <Compile Include="Models\Matrices\RarityPowerMatrix.cs" />
+    <Compile Include="Models\Matrices\CompositeDecisionMatrix.cs" />
+    <Compile Include="Models\Matrices\PhaseTransitionMatrix.cs" />
+    <Compile Include="Models\FormattedContent.cs" />
+    <Compile Include="Models\CardMetadata.cs" />
+    <Compile Include="Controls\FormattedTextView.xaml.cs">
+      <DependentUpon>FormattedTextView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewModels\ChatViewModel.cs" />
+    <Compile Include="ViewModels\ScoreViewModel.cs" />
+    <Compile Include="ViewModels\HeroWinrateViewModel.cs" />
+    <Compile Include="ViewModels\InteractionViewModel.cs" />
+    <Compile Include="ViewModels\CoverageViewModel.cs" />
+    <Compile Include="ViewModels\DeckTrackerViewModel.cs" />
+    <Compile Include="ViewModels\ViewModelBase.cs" />
+    <Compile Include="ViewModels\Dashboard\DashboardViewModel.cs" />
+    <Compile Include="ViewModels\Dashboard\ChatDashboardViewModel.cs" />
+    <Compile Include="ViewModels\Dashboard\ArenaNavigationViewModel.cs" />
+    <Compile Include="ViewModels\Dashboard\MyRunsViewModel.cs" />
+    <Compile Include="ViewModels\Dashboard\StatsViewModel.cs" />
+    <Compile Include="Commands\RelayCommand.cs" />
+    <Compile Include="Commands\AsyncRelayCommand.cs" />
+    <Compile Include="Views\Base\BaseOverlay.cs" />
+    <Compile Include="ViewModels\FormattedTextViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <None Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Assets\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Images\dashboard-background.png" />
+    <Resource Include="Assets\noisy-net.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Metabloom grass logo.png">
+      <Link>Metabloom grass logo.png</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MetaBloom.AI.ArenaMonitor\MetaBloom.AI.ArenaMonitor.csproj">
+      <Project>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</Project>
+      <Name>MetaBloom.AI.ArenaMonitor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetaBloom.AI.HearthstoneLib\MetaBloom.AI.HearthstoneLib.csproj">
+      <Project>{30AEEDFE-120D-41F0-BE86-2475A4EC33BB}</Project>
+      <Name>MetaBloom.AI.HearthstoneLib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Target Name="KillOverlayAndUnlock" BeforeTargets="CopyFilesToOutputDirectory">
+    <!-- Kill any running process tree for the overlay; ignore error if not running -->
+    <Exec Command="taskkill /F /T /IM MetaBloom.AI.ArenaOverlay.exe" ContinueOnError="true" />
+
+    <!-- Best-effort delete of the target exe (may still be locked) -->
+    <Delete Files="$(TargetPath)" ContinueOnError="true" />
+
+    <!-- Wait until the target file is unlocked (PowerShell loop tries to open the file) -->
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;&#xD;&#xA;      $p = '$(TargetPath)';&#xD;&#xA;      for ($i=0; $i -lt 40; $i++) {&#xD;&#xA;        try {&#xD;&#xA;          if (Test-Path $p) {&#xD;&#xA;            $fs = [System.IO.File]::Open($p,'Open','ReadWrite','None'); $fs.Close(); break&#xD;&#xA;          } else { break }&#xD;&#xA;        } catch { Start-Sleep -Milliseconds 250 }&#xD;&#xA;      }&#xD;&#xA;    &quot;" ContinueOnError="true" />
+  </Target>
+  <ItemGroup>
+    <Content Include="MetaBloom.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\MetaForge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

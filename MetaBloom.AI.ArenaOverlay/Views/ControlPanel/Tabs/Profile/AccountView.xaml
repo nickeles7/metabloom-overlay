@@ -1,0 +1,65 @@
+<UserControl x:Class="MetaBloom.AI.ArenaOverlay.Views.ControlPanel.Tabs.Profile.AccountView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:profile="clr-namespace:MetaBloom.AI.ArenaOverlay.Views.ControlPanel.Tabs.Profile">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/ControlPanelTheme.xaml"/>
+                <ResourceDictionary Source="/Resources/Converters.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource Background0}">
+        <ContentControl>
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding AuthStore.IsAuthenticated}" Value="True">
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <StackPanel Width="400" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <TextBlock Text="Account Information"
+                                                   Style="{StaticResource HeaderText}"
+                                                   FontSize="24"
+                                                   Margin="0,0,0,24"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                            <TextBlock Text="Signed in as: " Foreground="{StaticResource TextSecondary}"/>
+                                            <TextBlock Text="{Binding AuthStore.UserEmail}" Foreground="{StaticResource TextPrimary}"/>
+                                        </StackPanel>
+
+                                        <Border Background="{Binding AuthStore.IsPremium, Converter={StaticResource BoolToColorConverter}}"
+                                                CornerRadius="4" Padding="8,4" HorizontalAlignment="Left" Margin="0,0,0,24">
+                                            <TextBlock Text="{Binding AuthStore.Subscription}" Foreground="White" FontWeight="Bold"/>
+                                        </Border>
+
+                                        <Button Content="Manage Subscription"
+                                                Command="{Binding ManageSubscriptionCommand}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Height="36"
+                                                Margin="0,0,0,12"/>
+
+                                        <Button Content="Sign Out"
+                                                Command="{Binding SignOutCommand}"
+                                                Style="{StaticResource PrimaryButton}"
+                                                Height="40"/>
+                                    </StackPanel>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding AuthStore.IsAuthenticated}" Value="False">
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <profile:LoginView DataContext="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.LoginViewModel}"/>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
+    </Grid>
+</UserControl>
