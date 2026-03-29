@@ -31,7 +31,7 @@ Draft Orchestrator
 
 Six overlay windows managed by a central WindowManager. Multi-monitor support, z-order management relative to the game window, percentage-based positioning so it works across resolutions. Overlays appear only during card selection. Not during hero picks, not in the lobby, not in the collection.
 
-## What Was Hard
+## Challenges
 
 **Memory reading quirks.** Hearthstone has multiple arena modes (standard and underground). Toggling between them changes which parts of Unity's memory are the source of truth. Finding the right assets in the game's memory to reliably identify which mode the user is in took real iteration. Small quirks like that were constant.
 
